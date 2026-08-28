@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nishank — Security Engineering & Data Analytics</title>
-<meta name="description" content="Nishank — security engineer and data analyst. Ten measured projects, two capstone platforms, and a habit of distrusting results that flatter the design.">
+<title>Nishank Daulath — Security Engineering & Data Analytics</title>
+<meta name="description" content="Nishank Daulath — security engineer and data analyst. Ten measured projects, two capstone platforms, and a habit of distrusting results that flatter the design.">
 <!-- Open Graph: makes the link look good when shared for networking -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nishank — Security Engineering & Data Analytics">
+<meta property="og:title" content="Nishank Daulath — Security Engineering & Data Analytics">
 <meta property="og:description" content="Ten measured projects across security and data. Each ships a finding that contradicts the obvious assumption.">
 <meta property="og:url" content="https://nishankswamy.github.io/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="icon" href="assets/favicon.svg">
 <style>
   :root{
     --bg:#0b0f17; --bg2:#0e1420; --panel:#141b2b; --panel2:#1a2436;
@@ -37,8 +37,10 @@
   nav{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.82);
     backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .brand{font-weight:700;letter-spacing:-.01em;color:var(--text)}
-  nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  nav .brand{display:flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+  nav .brand:hover{text-decoration:none}
+  nav .brand .mark{display:block;flex:none}
+  nav .brand .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   nav .links{display:flex;gap:1.6rem;font-size:.92rem}
   nav .links a{color:var(--muted)} nav .links a:hover{color:var(--text);text-decoration:none}
   nav .links a.cta{color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.35rem .8rem}
@@ -138,7 +140,15 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Nishank<span>.</span></a>
+    <a class="brand" href="#top">
+      <svg class="mark" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9dff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="url(#lg)"/>
+        <text x="20" y="27" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" fill="#fff">ND</text>
+        <circle cx="31" cy="9" r="3.5" fill="#fff"/>
+      </svg>
+      <span class="wm">Nishank <span class="grad">Daulath</span></span>
+    </a>
     <div class="links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -293,7 +303,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Built by Nishank · <a href="https://github.com/nishankswamy/30-days" target="_blank" rel="noopener">source</a></div>
+  <div class="wrap">Built by Nishank Daulath · <a href="https://github.com/nishankswamy/30-days" target="_blank" rel="noopener">source</a></div>
 </footer>
 
 <script>
