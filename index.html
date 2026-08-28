@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishank — Security Engineering & Data Analytics</title>
+<meta name="description" content="Nishank — security engineer and data analyst. Ten measured projects, two capstone platforms, and a habit of distrusting results that flatter the design.">
+<!-- Open Graph: makes the link look good when shared for networking -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nishank — Security Engineering & Data Analytics">
+<meta property="og:description" content="Ten measured projects across security and data. Each ships a finding that contradicts the obvious assumption.">
+<meta property="og:url" content="https://nishankswamy.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#0e1420; --panel:#141b2b; --panel2:#1a2436;
+    --border:#232f45; --text:#e8eef7; --muted:#93a1b8; --faint:#64748b;
+    --accent:#5b9dff; --accent2:#7c5cff; --green:#3fb97f; --amber:#e0a541;
+    --grad:linear-gradient(120deg,#5b9dff,#7c5cff);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+  section{padding:5rem 0;border-top:1px solid var(--border)}
+  h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .4rem}
+  h2 .num{color:var(--accent);font-size:1rem;font-weight:600;margin-right:.5rem;
+    font-variant-numeric:tabular-nums}
+  .section-lede{color:var(--muted);max-width:60ch;margin:0 0 2.2rem}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.82);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-weight:700;letter-spacing:-.01em;color:var(--text)}
+  nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  nav .links{display:flex;gap:1.6rem;font-size:.92rem}
+  nav .links a{color:var(--muted)} nav .links a:hover{color:var(--text);text-decoration:none}
+  nav .links a.cta{color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.35rem .8rem}
+  @media(max-width:720px){nav .links a:not(.cta){display:none}}
+
+  /* HERO */
+  .hero{padding:6rem 0 5rem;border-top:none}
+  .hero .eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;
+    text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem}
+  .hero h1{font-size:3.2rem;line-height:1.05;letter-spacing:-.03em;margin:0 0 1rem}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.tag{font-size:1.25rem;color:var(--muted);max-width:60ch;margin:0 0 2rem}
+  .hero .btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:10px;
+    font-weight:600;font-size:.95rem;border:1px solid var(--border);color:var(--text);transition:.15s}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn.primary{background:var(--grad);border:none;color:#fff}
+  .btn.primary:hover{box-shadow:0 8px 24px -8px var(--accent2)}
+  .stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.02em;line-height:1}
+  .stat span{color:var(--faint);font-size:.82rem}
+  @media(max-width:560px){.hero h1{font-size:2.4rem}}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+  .about-grid p{color:var(--muted)}
+  .about-grid p strong{color:var(--text)}
+  .facts{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
+  .facts .row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;
+    border-bottom:1px solid var(--border);font-size:.92rem}
+  .facts .row:last-child{border-bottom:none}
+  .facts .row .k{color:var(--faint)} .facts .row .v{color:var(--text);text-align:right}
+  .ph{color:var(--amber)!important}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  @media(max-width:720px){.skills{grid-template-columns:1fr}}
+  .skillcard{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+  .skillcard h3{margin:0 0 .9rem;font-size:1rem}
+  .skillcard h3 .ic{margin-right:.5rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chip{font-size:.8rem;background:var(--panel2);border:1px solid var(--border);
+    border-radius:99px;padding:.28rem .7rem;color:var(--muted)}
+
+  /* PROJECTS */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.6rem}
+  .filter{font-size:.85rem;padding:.4rem .9rem;border-radius:99px;cursor:pointer;
+    background:var(--panel);border:1px solid var(--border);color:var(--muted);transition:.15s}
+  .filter:hover{color:var(--text)}
+  .filter.active{background:var(--grad);border:none;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:1.3rem 1.4rem;display:flex;flex-direction:column;transition:.18s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+  .card .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700}
+  .card .tag.capstone{color:var(--accent2)}
+  .card .tests{font-size:.72rem;color:var(--green);border:1px solid var(--border);border-radius:99px;padding:.1rem .5rem}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.1rem}
+  .card p{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;flex:1}
+  .card .find{font-size:.85rem;border-left:2px solid var(--accent);padding-left:.8rem;
+    margin:0 0 1rem;color:var(--text)}
+  .card .links{display:flex;gap:1.1rem;font-size:.85rem}
+
+  /* PUBLICATIONS */
+  .pub{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:1.2rem 1.4rem;margin-bottom:1rem}
+  .pub h3{margin:0 0 .3rem;font-size:1.05rem}
+  .pub .meta{color:var(--faint);font-size:.85rem;margin-bottom:.5rem}
+  .pub p{margin:0;color:var(--muted);font-size:.9rem}
+  .empty-note{color:var(--amber);font-size:.9rem;background:rgba(224,165,65,.08);
+    border:1px solid rgba(224,165,65,.3);border-radius:10px;padding:.9rem 1.1rem}
+
+  /* CONTACT */
+  .contact{text-align:center;padding-bottom:6rem}
+  .contact h2{font-size:2rem}
+  .contact p{color:var(--muted);max-width:50ch;margin:0 auto 2rem}
+  .social{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--faint);font-size:.85rem;text-align:center}
+
+  .headshot{width:100%;display:block;border-radius:12px;border:1px solid var(--border);
+    margin-bottom:1.1rem;aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
+  .viewall{margin-top:1.5rem;font-size:.92rem}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Nishank<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div id="top" class="wrap hero">
+  <div class="eyebrow">Security Engineering · Data Analytics</div>
+  <h1>Hi, I'm Nishank.<br>I build things I can <span>explain in depth.</span></h1>
+  <p class="tag">Security engineer and data analyst. I don't stop at "it works" — I
+    measure everything until it tells me something I didn't expect, then write down
+    the result that contradicts the obvious assumption.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">View my work</a>
+    <a class="btn" href="https://github.com/nishankswamy" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/nishank-swamy" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="assets/Nishank_Swamy_CV.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>PROJECTS</span></div>
+    <div class="stat"><b>831</b><span>TESTS</span></div>
+    <div class="stat"><b>2</b><span>CAPSTONE PLATFORMS</span></div>
+    <div class="stat"><b>10</b><span>MEASURED FINDINGS</span></div>
+  </div>
+</div>
+
+<section id="about" class="wrap reveal">
+  <h2><span class="num">01</span>About</h2>
+  <div class="about-grid">
+    <div>
+      <p>I spent three years as a <strong>product analyst in India</strong> — SQL, Python,
+        dashboards, and forecasting — before moving to Germany. I'm now finishing an
+        <strong>MSc in Cyber Security in Berlin</strong>, with a dissertation building an
+        ML-based intrusion detection system on AWS.</p>
+      <p>That path put me on the bridge between <strong>data and security</strong>, which is
+        exactly where I want to work. My recent
+        <a href="https://github.com/nishankswamy/30-days" target="_blank" rel="noopener">30-day
+        challenge</a> — ten projects across both tracks, each shipping a measured finding
+        rather than just working code — is how I keep sharpening that combination.</p>
+      <p>What I care about: <strong>distrusting results that flatter the design</strong>,
+        profiling before optimising, and being able to name exactly where a guarantee ends.
+        I'm looking for a <strong>working-student or analyst role</strong> where I can work
+        across data and security.</p>
+    </div>
+    <div class="facts">
+      <img class="headshot" src="assets/headshot.jpeg" alt="Nishank Swamy D N">
+      <div class="row"><span class="k">Focus</span><span class="v">Security · Data Analytics</span></div>
+      <div class="row"><span class="k">Location</span><span class="v">Berlin, Germany</span></div>
+      <div class="row"><span class="k">Status</span><span class="v">Open to Security &amp; Data roles</span></div>
+      <div class="row"><span class="k">Education</span><span class="v">MSc Cyber Security (in progress)</span></div>
+      <div class="row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/nishankswamy" target="_blank" rel="noopener">@nishankswamy</a></span></div>
+      <div class="row"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/nishank-swamy" target="_blank" rel="noopener">nishank-swamy</a></span></div>
+      <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:Nishankde@gmail.com">Nishankde@gmail.com</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap reveal">
+  <h2><span class="num">02</span>Skills</h2>
+  <p class="section-lede">The tools and concepts I reached for across the projects —
+    edit freely to match how you'd describe yourself.</p>
+  <div class="skills">
+    <div class="skillcard">
+      <h3><span class="ic">🛡️</span>Security</h3>
+      <div class="chips">
+        <span class="chip">Cryptography (SHA-256, HMAC, AEAD)</span>
+        <span class="chip">Detection engineering</span>
+        <span class="chip">SIEM / MITRE ATT&CK</span>
+        <span class="chip">Network traffic analysis</span>
+        <span class="chip">JA3/JA4 fingerprinting</span>
+        <span class="chip">Differential privacy</span>
+        <span class="chip">Threat modelling</span>
+      </div>
+    </div>
+    <div class="skillcard">
+      <h3><span class="ic">📊</span>Data &amp; Analytics</h3>
+      <div class="chips">
+        <span class="chip">Columnar query engines</span>
+        <span class="chip">Streaming (exactly-once)</span>
+        <span class="chip">Dimensional modelling</span>
+        <span class="chip">Data-quality gating</span>
+        <span class="chip">Benchmarking</span>
+        <span class="chip">pandas · numpy</span>
+        <span class="chip">DuckDB</span>
+      </div>
+    </div>
+    <div class="skillcard">
+      <h3><span class="ic">⚙️</span>Languages &amp; Tools</h3>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Git · GitHub Actions (CI)</span>
+        <span class="chip">pytest</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Docker</span>
+        <span class="chip">AWS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap reveal">
+  <h2><span class="num">03</span>Projects</h2>
+  <p class="section-lede">Ten projects, one discipline: build the core, do the hard half,
+    then break it and measure. Filter by track.</p>
+  <div class="filters" id="filters">
+    <span class="filter active" data-f="all">All</span>
+    <span class="filter" data-f="security">Security</span>
+    <span class="filter" data-f="analytics">Analytics</span>
+    <span class="filter" data-f="capstone">Capstones</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="viewall"><a href="https://github.com/nishankswamy?tab=repositories" target="_blank" rel="noopener">See all my repositories on GitHub ↗</a></p>
+</section>
+
+<section id="publications" class="wrap reveal">
+  <h2><span class="num">04</span>Research &amp; Publications</h2>
+  <p class="section-lede">Current research and peer-reviewed work.</p>
+  <div class="pub">
+    <h3>MSc Dissertation — ML-based Intrusion Detection on AWS</h3>
+    <div class="meta">MSc Cyber Security, Berlin · in progress</div>
+    <p>Designing and evaluating a machine-learning intrusion detection system deployed on
+      AWS — building the detection models, the cloud pipeline that feeds them, and an honest
+      evaluation of where they hold up and where they don't.</p>
+  </div>
+  <div class="pub">
+    <h3>An Automated Oven: Bringing Common Devices into the Information Era</h3>
+    <div class="meta">IEEE ICCCNT 2021 · 12th Intl. Conference on Computing, Communication and Networking Technologies</div>
+    <p>Co-authored IEEE conference paper on bringing a conventional oven into the connected
+      era — replacing manual knobs with automated, remotely controllable operation.
+      <a href="https://doi.org/10.1109/ICCCNT51525.2021.9580045" target="_blank" rel="noopener">DOI ↗</a></p>
+  </div>
+  <div id="pubs"></div>
+</section>
+
+<section id="contact" class="wrap contact reveal">
+  <h2>Let's talk</h2>
+  <p>Open to conversations about security engineering and data roles — or just to swap
+    notes on any of the projects above.</p>
+  <div class="social">
+    <a class="btn primary" href="mailto:Nishankde@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/nishankswamy" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/nishank-swamy" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built by Nishank · <a href="https://github.com/nishankswamy/30-days" target="_blank" rel="noopener">source</a></div>
+</footer>
+
+<script>
+const USER = "nishankswamy";
+const projects = [
+  {track:"security", cap:false, tag:"Warm-up", title:"URL shortener + analytics", repo:"url-shortener", tests:66,
+   desc:"A link shortener with click analytics, caching, and bot filtering.",
+   find:"A benchmark claimed the cache was 678x faster — it was timing the error path. Real: 1.1x."},
+  {track:"security", cap:false, tag:"Security", title:"Applied cryptography", repo:"applied-cryptography", tests:493,
+   desc:"SHA-256, HMAC, PBKDF2 and a secrets vault, all from spec, then attacked.",
+   find:"Forged a MAC without the key via length extension — a digest IS the hash's internal state."},
+  {track:"security analytics", cap:false, tag:"Security · Data", title:"Detection engineering", repo:"detection-engineering", tests:36,
+   desc:"A Sigma-style rule engine over normalised logs with a labelled attack set.",
+   find:"A rule I labelled 'low-noise' sank precision to 0%; the fix took it to 100%, recall unchanged."},
+  {track:"analytics", cap:false, tag:"Analytics", title:"Columnar query engine", repo:"columnar-query-engine", tests:54,
+   desc:"Zone maps, vectorised execution, hash join, query compilation — benchmarked vs DuckDB.",
+   find:"pandas beat it on 2/3 queries; the GIL is the ceiling. Profiling caught np.unique sorting strings."},
+  {track:"security analytics", cap:false, tag:"Security · Data", title:"Anomaly detection", repo:"anomaly-detection", tests:21,
+   desc:"Statistical baselines vs Isolation Forest vs an autoencoder on security telemetry.",
+   find:"Isolation Forest scored worse than a five-line statistical baseline at a realistic base rate."},
+  {track:"security", cap:false, tag:"Security", title:"Network traffic analysis", repo:"network-traffic-analysis", tests:48,
+   desc:"By-hand pcap parsing, JA3/JA4 fingerprinting, DNS tunnelling and C2 beaconing detection.",
+   find:"A timing beaconing detector flags NTP too — 19% precision. Timing can't separate C2 from NTP."},
+  {track:"analytics", cap:false, tag:"Analytics", title:"Streaming pipeline", repo:"streaming-pipeline", tests:32,
+   desc:"Append-only log, event-time windows with watermarks, an idempotent checkpointed sink.",
+   find:"Chaos-tested exactly-once across 8 seeds. The guarantee ends at the sink, not the email it sends."},
+  {track:"security analytics", cap:false, tag:"Security · Data", title:"Differential privacy", repo:"differential-privacy", tests:26,
+   desc:"Re-identification attack, then DP done right: mechanisms, a budget, local DP.",
+   find:"Re-identified 60% of a 'de-identified' dataset; caught my own DP calibration bug (2eᵋ+1, not eᵋ)."},
+  {track:"security capstone", cap:true, tag:"Capstone", title:"SIEM platform", repo:"siem-capstone", tests:36,
+   desc:"Multi-source ingest, inline detection with behavioural baselines, entity-first investigation.",
+   find:"Detects a full attack campaign in 13ms; alert→evidence is one indexed lookup, 26x faster than a scan."},
+  {track:"analytics capstone", cap:true, tag:"Capstone", title:"Analytics platform", repo:"analytics-platform", tests:19,
+   desc:"Quality-gated ingest, a star schema with cubes, self-serve queries with a cost display.",
+   find:"What breaks at scale is memory, not compute: 530 B/row as dicts vs 50 on disk."},
+];
+
+const grid = document.getElementById("grid");
+function render(filter){
+  grid.innerHTML = "";
+  projects.filter(p => filter==="all" || p.track.includes(filter)).forEach(p => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="top"><span class="tag'+(p.cap?" capstone":"")+'">'+p.tag+'</span>'+
+      '<span class="tests">'+p.tests+' tests</span></div>'+
+      '<h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
+      '<div class="find">'+p.find+'</div>'+
+      '<div class="links"><a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">Code ↗</a></div>';
+    grid.appendChild(el);
+  });
+}
+render("all");
+document.querySelectorAll(".filter").forEach(f => {
+  f.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
+    f.classList.add("active");
+    render(f.dataset.f);
+  });
+});
+
+// Publications placeholder data — replace when the user sends real entries
+const publications = [];
+const pubs = document.getElementById("pubs");
+publications.forEach(pub => {
+  const el = document.createElement("div");
+  el.className = "pub";
+  el.innerHTML = '<h3>'+pub.title+'</h3><div class="meta">'+pub.meta+'</div><p>'+pub.summary+'</p>';
+  pubs.appendChild(el);
+});
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
