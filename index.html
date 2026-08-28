@@ -125,6 +125,9 @@
   .headshot{width:100%;display:block;border-radius:12px;border:1px solid var(--border);
     margin-bottom:1.1rem;aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
   .viewall{margin-top:1.5rem;font-size:.92rem}
+  .subhead{font-size:1.05rem;margin:2.4rem 0 1rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .card .tests.demo{color:var(--accent2)}
 
   /* scroll reveal */
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
@@ -252,6 +255,8 @@
     <span class="filter" data-f="capstone">Capstones</span>
   </div>
   <div class="grid" id="grid"></div>
+  <h3 class="subhead">Beyond the challenge</h3>
+  <div class="grid" id="grid-other"></div>
   <p class="viewall"><a href="https://github.com/nishankswamy?tab=repositories" target="_blank" rel="noopener">See all my repositories on GitHub ↗</a></p>
 </section>
 
@@ -263,7 +268,8 @@
     <div class="meta">MSc Cyber Security, Berlin · in progress</div>
     <p>Designing and evaluating a machine-learning intrusion detection system deployed on
       AWS — building the detection models, the cloud pipeline that feeds them, and an honest
-      evaluation of where they hold up and where they don't.</p>
+      evaluation of where they hold up and where they don't.
+      <a href="https://github.com/nishankswamy/cloud-nids-msc" target="_blank" rel="noopener">Repo ↗</a></p>
   </div>
   <div class="pub">
     <h3>An Automated Oven: Bringing Common Devices into the Information Era</h3>
@@ -325,21 +331,41 @@ const projects = [
    find:"What breaks at scale is memory, not compute: 530 B/row as dicts vs 50 on disk."},
 ];
 
+// Other GitHub projects beyond the 30-day challenge
+const others = [
+  {tag:"Data · IoT", badge:"Live UI", title:"Forest-fire detection dashboard", repo:"forest-fire-dashboard",
+   desc:"Real-time monitoring for a LoRaWAN forest-fire sensor network: satellite map with live node markers, per-node sensor readout, 7-day history charts, gateway status.",
+   find:"Full UI built end-to-end on simulated telemetry — swapping in real sensor data means editing a single file."},
+];
+
+function cardHTML(p){
+  const badge = p.tests!=null
+    ? '<span class="tests">'+p.tests+' tests</span>'
+    : (p.badge ? '<span class="tests demo">'+p.badge+'</span>' : '');
+  return '<div class="top"><span class="tag'+(p.cap?" capstone":"")+'">'+p.tag+'</span>'+badge+'</div>'+
+    '<h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
+    '<div class="find">'+p.find+'</div>'+
+    '<div class="links"><a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">Code ↗</a></div>';
+}
+
 const grid = document.getElementById("grid");
 function render(filter){
   grid.innerHTML = "";
   projects.filter(p => filter==="all" || p.track.includes(filter)).forEach(p => {
     const el = document.createElement("div");
     el.className = "card";
-    el.innerHTML =
-      '<div class="top"><span class="tag'+(p.cap?" capstone":"")+'">'+p.tag+'</span>'+
-      '<span class="tests">'+p.tests+' tests</span></div>'+
-      '<h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
-      '<div class="find">'+p.find+'</div>'+
-      '<div class="links"><a href="https://github.com/'+USER+'/'+p.repo+'" target="_blank" rel="noopener">Code ↗</a></div>';
+    el.innerHTML = cardHTML(p);
     grid.appendChild(el);
   });
 }
+
+const gridOther = document.getElementById("grid-other");
+others.forEach(p => {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = cardHTML(p);
+  gridOther.appendChild(el);
+});
 render("all");
 document.querySelectorAll(".filter").forEach(f => {
   f.addEventListener("click", () => {
